@@ -1,0 +1,242 @@
+
+**Creación del microservicio**
+
+Vaya a File>New>Other>Spring Boot>Spring Starting Project y pulse en Next.
+
+Capture la siguiente información:
+
+* Type:  Maven
+* Packaging: jar
+* Java Version: 8
+* Language: Java
+* Group: com.microserviciojava.structure
+* Artifact: microserviciocontacts
+* Name: microserviciocontacts
+* Descriptión: Microservicio Java
+* Package: com.microserviciojava.structure.microserviciocontacts
+
+Pulse el botón siguiente y seleccione la versión de spring boot más actual recomendable, en mi caso la 2.3.1 y luego pulse en Finish.
+
+Después de generarse el proyecto realice los siguientes pasos:
+
+* clic derecho sobre el nombre del proyecto>Run As>Maven clean
+* clic derecho sobre el nombre del proyecto>Run As>Maven install
+
+Si llega a salir error de JRE debe seleccionar el JDK de la versión 8, para seleccionarlo siga los siguientes pasos:
+
+* clic derecho sobre JRE System Library y de un clic en el botón Installed JREs
+* clic en el botón Add y luego clic en Standard VM
+* clic en el botón Directory y busque la carpeta donde se instalo el JDK en mi caso es C:\Program Files\Java\jdk1.8.0_201, y pulse el botón Finish.
+* Elimine la referencia al JRE y marque la referencia al JDK 1.8 que acaba de agregar.
+
+Para ejecutar la aplicación haga un clic derecho sobre la clase que contiene el método main, en mi caso se llama MicroserviciojavaApplication, luego de clic en Run as> Java application, así es como se ejecutan estas aplicaciones, por default levantara la levantara en un servidor Tomcat y el puerto que le asignara sera el 8080,  la url sera http://localhost:8080 y hasta este punto se arrojara un error porque la aplicación no cuenta con un servición REST.
+
+Repositorio Central de Maven.
+
+   https://mvnrepository.com/repos/central
+
+Editar el archivo pom.xml añadiendo:
+
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		 <groupId>com.microserviciojava.structure</groupId>
+		<artifactId>microservicioarq</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+		<relativePath>../microservicioarq</relativePath>
+	</parent>
+	
+	<artifactId>microserviciocontacts</artifactId>
+	<name>microserviciocontacts</name>
+	<description>Microservicio de contactos</description>
+
+	<properties>
+		<java.version>1.8</java.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>org.junit.vintage</groupId>
+					<artifactId>junit-vintage-engine</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+En la clase Main de la aplicación spring boot hay que anadirle la anotación @SpringBootApplication, con esta anotación ya no son necesarias las anotaciones @Config y @Autoconfiguration.
+
+
+	@SpringBootApplication
+	public class MicroserviciojavaApplication {
+	   public static void main(String[] args) {
+		SpringApplication.run(MicroserviciojavaApplication.class, args);
+	   }
+	}
+ 
+**Creación de archivo de configuración de Swagger**
+
+Cree el paguete com.microserviciojava.structure.microserviciocontacts.config, haga un clic derecho sobre él y vaya a New > Spring Bean Configuration File, luego en Name escriba SwaggerConfig y pulse en Finish, después
+edite la clase de la siguiente forma:
+
+	package com.microserviciojava.structure.microserviciocontacts.config;
+
+	import io.swagger.annotations.Api;
+	
+	import org.springframework.context.annotation.Bean;
+	import org.springframework.context.annotation.Configuration;
+	import org.springframework.http.ResponseEntity;
+
+	import springfox.documentation.builders.ApiInfoBuilder;
+	import springfox.documentation.builders.PathSelectors;
+	import springfox.documentation.builders.RequestHandlerSelectors;
+	import springfox.documentation.service.ApiInfo;
+	import springfox.documentation.spi.DocumentationType;
+	import springfox.documentation.spring.web.plugins.Docket;
+	import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
+
+
+	@Configuration
+	@EnableSwagger2WebMvc
+	public class SwaggerConfig {
+	  @Bean
+	      public Docket productApi() {
+		  return new Docket(DocumentationType.SWAGGER_2)
+	                .groupName("structure")
+	                .apiInfo(apiInfo())
+	                .select()
+	                    .apis(RequestHandlerSelectors.withClassAnnotation(Api.class))
+	                    .paths(PathSelectors.any())
+	                    .build()
+	                .pathMapping("/")
+	                .genericModelSubstitutes(ResponseEntity.class)
+	                .useDefaultResponseMessages(false);
+      	}
+      	         
+	  private ApiInfo apiInfo() {
+	        return new ApiInfoBuilder()
+	                .title("microserviciocontacts")
+	                .description("Microservicio java")
+	                .version("0.1-SNAPSHOT")
+	                //.termsOfServiceUrl("Url...")
+	                .license("Open source licensing")
+	                //.licenseUrl("https://help.github.com/articles/open-source-licensing/")
+	                .build();
+	    }
+	}
+
+**Configuración del Discovery Client Eureka**
+
+Vamos a agregar en el pom.xml dentro de dependencies lo siguiente:
+
+	<dependency>
+	   <groupId>org.springframework.cloud</groupId>
+	   <artifactId>spring-cloud-config-client</artifactId>
+	   <version>2.2.3.RELEASE</version>
+	</dependency>
+	<dependency>
+	   <groupId>org.springframework.cloud</groupId>
+	   <artifactId>spring-cloud-starter-eureka</artifactId>
+	   <version>1.4.7.RELEASE</version>
+	</dependency>
+
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
+
+Para que el servicio se registre en Eureka vaya a la clase main de la aplicación y agregue la anotación @EnableDiscoveryClient, la clase quedara de la siguiente manera:
+
+	package com.microserviciojava.structure.microserviciocontacts;
+
+    	import org.springframework.boot.SpringApplication;
+    	import org.springframework.boot.autoconfigure.SpringBootApplication;
+    	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+
+    	@SpringBootApplication
+    	@EnableDiscoveryClient
+    	public class MicroserviciocontactsApplication {
+
+   	    public static void main(String[] args) {
+              SpringApplication.run(MicroserviciocontactsApplication.class, args);
+    	   }
+
+    	}
+
+**Configuración del archivo bootstrap.yml**
+
+Vaya a src/main/resources y agregue un archivo con el nombre bootstrap.yml con el siguiente contenido:
+
+	spring:  
+	  application:
+		name: microserviciocontacts
+	  cloud:
+		config:
+		  failFast: false
+		  uri: http://config-server:8888
+
+Es importante incluir este fichero en todos los servicios, ya que ahora queremos que reciban su configuración de forma remota del config server. Para ello necesitamos en tiempo de arranque las siguientes propiedades:
+
+spring.application.name define el nombre de la aplicación. Con este nombre se registrará en Eureka y por defecto será el nombre del fichero de configuración que el configserver va a leer para esa aplicación.
+
+spring.cloud.config.failFast=true establecemos que el servicio falle en tiempo de arranque si por alguna razón no le es provista su configuración desde el configserver. Una práctica común es establecer esta property a false y añadir al servicio un fichero properties con los valores por defecto de su configuración. De esta manera podemos prevenir que el servicio no arranque si por ejemplo consideraramos este servicio crítico en nuestra infraestructura.
+
+spring.cloud.config.uri define el endpoint del servicio de configuración.
+
+**Configuración del archivo application.yml**
+
+Vaya a src/main/resources y agregue un archivo con el nombre application.yml con el siguiente contenido:
+
+	#Configuration for failfast=false
+	# HTTP Server
+	server:  
+	  port: 3333   # HTTP port
+
+	# Spring properties
+	spring:  
+	  application:
+		name: microserviciocontacts
+
+	logging:  
+	  file: logs/${spring.application.name}.log
+	  level:
+		com.netflix.discovery: 'OFF'
+		org.springframework.cloud: 'INFO'
+		org.springframework.web: 'INFO'
+		com.microserviciojava: 'DEBUG'
+		
+	  # Discovery Server Access
+	eureka:
+	  client:
+		serviceUrl:
+		  defaultZone: http://localhost:1111/eureka/
+
+Este fichero se empaqueta con la aplicación para proveer la configuración por defecto en caso de fallo al obtenerla través del configserver (para ello se necesita la property spring.cloud.config.failFast=false)
+
+Algo a tener en cuenta respecto a las dos piezas clave en nuestra infraestructura como son el servidor de configuración y el servicio de discovery es que tenemos 2 estrategias a seguir:
+
+**Config first**: Se dispone del servidor de configuración arrancado para que todos los servicios lo primero que hagan es obtener su configuració, incluido el endpoint de Eureka para registrarse a continuación.
+
+**Discovery first**: Teniendo Eureka arrancado se configura en el bootstrap de los servicios su endpoint, incluyendo el configserver. De esta manera los servicios en el arranque consultan a Eureka el endpoint del configserver para obtener su configuración. Esta estrategia tiene un recargo de una llamada de red adicional y como ventaja el que el/los configserver estén registrados en Eureka. Esto es interesante por ejemplo para monitorizar los configserver con Turbine, y para delegar en Ribbon el balanceo de peticiones al configserver. Más adelante hablaremos sobre esto.
+
+En nuestro ejemplo hemos optado por la estrategia de config first. Si quisiéramos tener el configserver en alta disponibilidad delegaríamos el balanceo en otro componente out of the box. Podríamos utilizar por ejemplo Zuul, Nginx, un ESB, balanceador hardware…
