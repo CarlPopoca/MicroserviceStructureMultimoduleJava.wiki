@@ -3,19 +3,17 @@ El servidor de discovery estara basado en Eureka de Netflix.
 
 **Creación del Eureka Server**
 
-Vaya a File> New > Spring Starter Project y pulse en Next, después capture la siguiente información:
+Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name configserver y pulse en Next, y después capture la siguiente información:
 
-* Name: eurekaserver
-* Type: Maven
-* Java Version: 8
-* Packaging: Jar
-* Language: Java
-* Group: eurekaserver
+* Group Id:com.microservicio
+* Artifact Id: eureka-server
 * Version: 0.0.1-SNAPSHOT
+* Packaging: Jar
+* Name: eureka-server
 * Description: Eureka Server
-* Package: com.microserviciojava.structure.eurekaserver
+* Versión: 0.0.1-SNAPSHOT
 
-Pulse en Next, luego en Spring Cloud Discovery Eureka Server y pulse en Next, y después en Finish.
+Pulse en Finish.
 
 **Configuración de la clase application**
 
@@ -46,7 +44,7 @@ Vaya a src/main/resources y agregue un archivo con el nombre bootstrap.yml con e
 
 	spring:  
 	  application:
-		name: eurekaserver
+		name: eureka-server
 	  cloud:
 		config:
 		  failFast: true
@@ -68,7 +66,7 @@ Vaya a src/main/resources y agregue un archivo con el nombre application.yml con
 
 	# HTTP Server
 	server:
-	  port: ${PORT:1111}   # HTTP port
+	  port: ${PORT:8761}   # HTTP port
 	  
 	logging:
 	  file: logs/${spring.application.name}.log
@@ -97,18 +95,60 @@ Si no se agrego la dependencia al crear el proyecto seleccionando el Spring Clou
 		<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
 	</dependency>
 
-**Configuración de la libreria Spring Cloud dependencies**
+**Configuración del Pom**
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.microservicio</groupId>
+		<artifactId>parentmicroservicio</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+	<artifactId>eureka-server</artifactId>
+	<name>eureka-server</name>
+	<description>Servidor Eureka</description>
 
-Si no se agrego la dependencia al crear el proyecto agregue en el pom.xml lo siguiente:
+	<properties>
+		<java.version>1.8</java.version>
+	</properties>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-dependencies</artifactId>
-				<version>Hoxton.SR6</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-undertow</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-config-client</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+	</dependencies>
+
+	  <build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
