@@ -8,20 +8,18 @@ Tener instalado el JPA integrado porque el Spring Tool Suite no lo trae integrad
 
 Haber descargado el mysql-connector-java-8.0.20, en caso de que no lo tenga vaya a la url https://dev.mysql.com/downloads/connector/j/, luego seleccione del combo Select Operating System la opción Platform independent y haga un clic en la opción mysql-connector-java-8.0.20.zip.
 
-**Creación de proyecto JPA**
+**Creación del proyecto Domain**
 
-Se necesita ocupar JPA para realizar las transacciones a la BD de una manera más agil, este se agregara como referencia al proyecto Model y las entidades se parsearan a los objetos DTO.
+Se necesita ocupar JPA para realizar las transacciones a la BD de una manera más agil, este se agregara como referencia al proyecto Repository y las entidades se parsearan a los objetos DTO.
 
-Vaya a File> New> Maven Project, luego seleccione Create a simple project (skip archetype selection) y capture la siguiente información:
+Vaya a File > New > Other > Maven Module, luego seleccione Create a simple project (skip archetype selection) y capture la siguiente información:
 
-* Group Id:com.microserviciojava.structure
-* Artifact Id: microserviciodata
+* Group Id:com.microservicio
+* Artifact Id: domain
 * Version: 0.0.1-SNAPSHOT
 * Packaging: Jar
-* Name: microserviciodata
-* Description: Data del microservicio
-* Parent Group Id: com.microserviciojava.structure
-* Parent Artifact Id: microservicioarq
+* Name: domain
+* Description: Contenedor de Entidades generadas por JPA
 * Versión: 0.0.1-SNAPSHOT
 
 Pulse en el botón Finish.
@@ -43,11 +41,11 @@ Solo haga clic en los folders que estan en negrita, de lo contrario puede arroja
 
 **Creación de Packge donde se alojaran las entidades**
 
-Haga un clic derecho en src/main/java y vaya a New> Package, luego en Name escriba com.microserviciojava.structure.microserviciodata y pulse en Finish.
+Haga un clic derecho en src/main/java y vaya a New> Package, luego en Name escriba com.microservicio.model y pulse en Finish.
 
 **Agregar el mysql-connector-java-8.0.20 al folder libs**
 
-Por convención se debe agregar dentro del src una carpeta libs donde guardaremos esta librería, entonces en la ruta src>main crearemos el folder libs mediante el IDE y pegaremos dentro de libs el jar mysql-connector-java-8.0.20.
+Por convención se debe agregar dentro del src una carpeta libs donde guardaremos esta librería, entonces en la ruta src>main>resources crearemos el folder libs mediante el IDE y pegaremos dentro de libs el jar mysql-connector-java-8.0.20.
 
 **Creación de conexión mysql**
 
@@ -80,7 +78,7 @@ Haga un clic derecho sobre el nombre del proyecto y vaya a JPA Tools> Generate E
 
 * Seleccione las tabla contacts y pulse en el botón Next, y de nuevo en pulse en Next.
 * Key generator: none (porque es un id que no es consecutivo, ni generado)
-* Package: Especifique el package com.microserviciojava.structure.microserviciodata, luego pulse en Next y después en Finish.
+* Package: Especifique el package com.microservicio.model, luego pulse en Next y después en Finish.
 
 **Configuración de Maven 1.8**
 
@@ -101,39 +99,3 @@ Vamos a agregar en el pom.xml lo siguiente:
 	  </build>
 
 Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project, debe actualizar el JRE System Library a JavaSE 1.8.
-
-**Configuración de Hibernate**
-
-Vamos a agregar en el pom.xml dentro de dependencies lo siguiente:
-
-	<dependency>
-	   <groupId>org.hibernate</groupId>
-	   <artifactId>hibernate-core</artifactId>
-	   <version>5.4.18.Final</version>
-	</dependency>
-
-**Configuración de hibernate entity manager**
-
-Vamos a agregar el intermediario entre JPA y hibernate que es el hibernate entity manager dentro de dependencies lo siguiente:
-
-	<dependency>
-	   <groupId>org.hibernate</groupId>
-	   <artifactId>hibernate-entitymanager</artifactId>
-	   <version>5.4.18.Final</version>
-	</dependency>
-
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
-
-**Configuración de Spring data**
-
-Es necesario agregar las anotaciones correspondiente al repositorio.
-
-Vamos a agregar en el pom.xml dentro de dependencies lo siguiente:
- 
-	<dependency>
-	   <groupId>org.springframework.data</groupId>
-	   <artifactId>spring-data-jpa</artifactId>
-           <version>2.3.0.RELEASE</version>
-	</dependency>
-
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
