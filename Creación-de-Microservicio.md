@@ -9,11 +9,11 @@ Capture la siguiente información:
 * Packaging: jar
 * Java Version: 8
 * Language: Java
-* Group: com.microserviciojava.structure
-* Artifact: microserviciocontacts
-* Name: microserviciocontacts
+* Group: com.microservicio
+* Artifact: microservicio
+* Name: microservicio
 * Descriptión: Microservicio Java
-* Package: com.microserviciojava.structure.microserviciocontacts
+* Package: com.microservicio
 
 Pulse el botón siguiente y seleccione la versión de spring boot más actual recomendable, en mi caso la 2.3.1 y luego pulse en Finish.
 
@@ -39,43 +39,62 @@ Editar el archivo pom.xml añadiendo:
 
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
-		 <groupId>com.microserviciojava.structure</groupId>
-		<artifactId>microservicioarq</artifactId>
+		<groupId>com.microservicio</groupId>
+		<artifactId>parentmicroservicio</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
-		<relativePath>../microservicioarq</relativePath>
 	</parent>
-	
-	<artifactId>microserviciocontacts</artifactId>
-	<name>microserviciocontacts</name>
-	<description>Microservicio de contactos</description>
+	<artifactId>microservicio</artifactId>
+	<name>microservicio</name>
 
 	<properties>
 		<java.version>1.8</java.version>
+		<eureka.version>2.2.3.RELEASE</eureka.version>
+		<spring.cloud.config.client.version>2.2.3.RELEASE</spring.cloud.config.client.version>
 	</properties>
 
 	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
-		</dependency>
+	  <dependency>
+			<groupId>com.microservicio</groupId>
+			<artifactId>service</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+	   </dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-devtools</artifactId>
-			<scope>runtime</scope>
-			<optional>true</optional>
+			<artifactId>spring-boot-starter-undertow</artifactId>
 		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-config-client</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+		</dependency>
+		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-			<exclusions>
-				<exclusion>
-					<groupId>org.junit.vintage</groupId>
-					<artifactId>junit-vintage-engine</artifactId>
-				</exclusion>
-			</exclusions>
+			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
+
+	   <dependency>
+		   <groupId>org.springframework.data</groupId>
+		   <artifactId>spring-data-jpa</artifactId>
+	   </dependency>
+
+	   <!-- Librerias de Swagger -->
+	   <dependency>  
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger-ui</artifactId>
+		</dependency>  
+		
+		<dependency>  
+			<groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger2</artifactId>
+		</dependency> 
+
 	</dependencies>
 
 	<build>
@@ -83,20 +102,47 @@ Editar el archivo pom.xml añadiendo:
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
 
 En la clase Main de la aplicación spring boot hay que anadirle la anotación @SpringBootApplication, con esta anotación ya no son necesarias las anotaciones @Config y @Autoconfiguration.
 
+	import org.springframework.boot.SpringApplication;
+	import org.springframework.boot.autoconfigure.SpringBootApplication;
+	import org.springframework.context.annotation.ComponentScan;
+	import org.springframework.boot.autoconfigure.domain.EntityScan;
+	import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 	@SpringBootApplication
-	public class MicroserviciojavaApplication {
-	   public static void main(String[] args) {
-		SpringApplication.run(MicroserviciojavaApplication.class, args);
-	   }
+	@ComponentScan(basePackages = {"com.microservicio.*"})
+	@EntityScan(basePackages ={"com.microservicio.*"})
+	@EnableJpaRepositories(basePackages ={ "com.microservicio.*"})
+        @EnableDiscoveryClient
+	public class ContactApplication {
+	 public static void main(String[] args)
+	 {
+		 SpringApplication.run(ContactApplication.class, args);
+	 }
 	}
- 
+
+Mueva la clase main al package src/main/java, debe estar más arriba que todos los paquetes que contienen la funcionalidad.
+
 **Creación de archivo de configuración de Swagger**
 
 Cree el paguete com.microserviciojava.structure.microserviciocontacts.config, haga un clic derecho sobre él y vaya a New > Spring Bean Configuration File, luego en Name escriba SwaggerConfig y pulse en Finish, después
@@ -117,7 +163,6 @@ edite la clase de la siguiente forma:
 	import springfox.documentation.spi.DocumentationType;
 	import springfox.documentation.spring.web.plugins.Docket;
 	import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
-
 
 	@Configuration
 	@EnableSwagger2WebMvc
@@ -147,41 +192,6 @@ edite la clase de la siguiente forma:
 	                .build();
 	    }
 	}
-
-**Configuración del Discovery Client Eureka**
-
-Vamos a agregar en el pom.xml dentro de dependencies lo siguiente:
-
-	<dependency>
-	   <groupId>org.springframework.cloud</groupId>
-	   <artifactId>spring-cloud-config-client</artifactId>
-	   <version>2.2.3.RELEASE</version>
-	</dependency>
-	<dependency>
-	   <groupId>org.springframework.cloud</groupId>
-	   <artifactId>spring-cloud-starter-eureka</artifactId>
-	   <version>1.4.7.RELEASE</version>
-	</dependency>
-
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
-
-Para que el servicio se registre en Eureka vaya a la clase main de la aplicación y agregue la anotación @EnableDiscoveryClient, la clase quedara de la siguiente manera:
-
-	package com.microserviciojava.structure.microserviciocontacts;
-
-    	import org.springframework.boot.SpringApplication;
-    	import org.springframework.boot.autoconfigure.SpringBootApplication;
-    	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
-
-    	@SpringBootApplication
-    	@EnableDiscoveryClient
-    	public class MicroserviciocontactsApplication {
-
-   	    public static void main(String[] args) {
-              SpringApplication.run(MicroserviciocontactsApplication.class, args);
-    	   }
-
-    	}
 
 **Configuración del archivo bootstrap.yml**
 
