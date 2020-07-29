@@ -8,47 +8,43 @@ Tener instalado y configurado el JDK 1.8.
 
 Ir a File> New> Maven Project y capture la siguiente información:
 
-* Group Id: com.microserviciojava.structure
-* Artifact Id: microservicioarq
+* Group Id: com.microservicio
+* Artifact Id: parentmicroservicio
 * Packaging: pom
-* Name: microservicioarq
+* Name: parentmicroservicio
 
 Pulse el botón Finish para terminar.
 
 Edite el pom de la siguiente manera:
 
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.microserviciojava.structure</groupId>
-  <artifactId>com.microservicioarq</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  <packaging>pom</packaging>
-  <name>microservicioarq</name>
-  <description>Proyecto principal pom</description>
-  
-  	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<java.version>1.8</java.version>
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.microservicio</groupId>
+	<artifactId>parentmicroservicio</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>parentmicroservicio</name>
+	<description>Parent del proyecto</description>
+	<modules>
+		<module>microservicio</module>
+		<module>eureka-server</module>
+		<module>configserver</module>
+		<module>repository</module>
+		<module>domain</module>
+		<module>service</module>
+	</modules>
 
+	<properties>
 		<spring.boot.version>2.3.1.RELEASE</spring.boot.version>
 		<spring.cloud.version>Hoxton.SR6</spring.cloud.version>
-		<swagger.version>2.10.4</swagger.version>
-		<docker.maven.plugin.version>0.33.0</docker.maven.plugin.version>
+		<swagger.version>2.9.2</swagger.version>
+		<javax.version>2.2.1</javax.version>
+		<javax.servlet.api>4.0.1</javax.servlet.api>
+		<java.version>1.8</java.version>
 	</properties>
 
-	<build>
-		<pluginManagement>
-			<plugins>
-				<plugin>
-					<groupId>com.spotify</groupId>
-					<artifactId>docker-maven-plugin</artifactId>
-					<version>${docker.maven.plugin.version}</version>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-	</build>
-
-	<dependencyManagement>
+	 <dependencyManagement>
 		<dependencies>
+		
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-parent</artifactId>
@@ -56,6 +52,7 @@ Edite el pom de la siguiente manera:
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-dependencies</artifactId>
@@ -63,18 +60,59 @@ Edite el pom de la siguiente manera:
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			
 			<dependency>
 				<groupId>io.springfox</groupId>
 				<artifactId>springfox-swagger2</artifactId>
 				<version>${swagger.version}</version>
 			</dependency>
+			
 			<dependency>
 				<groupId>io.springfox</groupId>
 				<artifactId>springfox-swagger-ui</artifactId>
 				<version>${swagger.version}</version>
 			</dependency>
+		
 		</dependencies>
 	</dependencyManagement>
+
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+			 <scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+		</dependency>
+			<dependency>
+			<groupId>org.eclipse.persistence</groupId>
+			<artifactId>javax.persistence</artifactId>
+			<version>${javax.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+		</dependency>
+		
+	</dependencies>
+
+	<build>
+		<plugins>
+			 <plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+				  <source>${java.version}</source>
+				  <target>${java.version}</target>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 	
 Realice los siguientes pasos:
 
