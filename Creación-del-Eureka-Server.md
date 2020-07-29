@@ -152,3 +152,5 @@ Si no se agrego la dependencia al crear el proyecto seleccionando el Spring Clou
 			</plugin>
 		</plugins>
 	</build>
+
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project, luego vaya a Maven clean y después a Maven install.
