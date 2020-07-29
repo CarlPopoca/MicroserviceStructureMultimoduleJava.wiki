@@ -7,7 +7,7 @@ Crear un repositorio en github con nombre MicroservicioConfig donde se almacenar
 Haga un archivo llamado eureka-server.yml con el siguiente contenido:
 
 	server:
-	  port: ${EUREKA_SERVER_PORT:1111}   # HTTP port
+	  port: ${EUREKA_SERVER_PORT:8761}   # HTTP port
 	  
 	logging:
 	  file: logs/${spring.application.name}.log
@@ -15,7 +15,7 @@ Haga un archivo llamado eureka-server.yml con el siguiente contenido:
 		com.netflix.discovery: 'OFF'
 		org.springframework.cloud: 'INFO'
 		org.springframework.web: 'INFO'
-		com.microserviciojava: 'DEBUG'
+		com.microservicio: 'DEBUG'
 
 	# Configure this Discovery Server
 	eureka:
@@ -32,7 +32,7 @@ La propiedad server.port define el puerto donde arrancará Eureka.
 
 **Creación del archivo de configuración del microservicio**
 
-Haga un archivo llamado microserviciocontacts.yml con el siguiente contenido:
+Haga un archivo llamado microservicio.yml con el siguiente contenido:
 
 	# HTTP Server
 	server:
@@ -42,7 +42,7 @@ Haga un archivo llamado microserviciocontacts.yml con el siguiente contenido:
 	eureka:
 	  client:
 		serviceUrl:
-		  defaultZone: http://localhost:1111/eureka/
+		  defaultZone: http://localhost:8761/eureka/
 		  
 	logging:
 	  file: logs/${spring.application.name}.log
@@ -50,7 +50,7 @@ Haga un archivo llamado microserviciocontacts.yml con el siguiente contenido:
 		com.netflix.discovery: 'OFF'
 		org.springframework.cloud: 'INFO'
 		org.springframework.web: 'INFO'
-		com.microserviciojava: 'DEBUG'
+		com.microservicio: 'DEBUG'
 
 **server.port**: Indica el puerto en el que el servicio arrancará. Podemos definir un puerto aleatorio con el valor 0, puesto que ahora quien quiera consumir el servicio no necesita saber su url, solamente consultar a Eureka.
 
@@ -66,7 +66,7 @@ Haga un archivo llamado microservicioclient.yml con el siguiente contenido:
 	eureka:  
 	  client:
 		serviceUrl:
-		  defaultZone: http://localhost:1111/eureka/
+		  defaultZone: http://localhost:8761/eureka/
 
 	structure:  
 	  contact:
