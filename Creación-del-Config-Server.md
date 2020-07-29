@@ -6,76 +6,90 @@ Nos permitirá centralizar y delegar en un servicio la provisión de la configur
 El servidor de configuración con Spring Cloud Config proveera de la configuración a los demás componentes de forma remota y centralizada, sera por medio
 de archivos yml.
 
-Vaya a File > New > Other > Maven Module > Spring Starter Projec y pulse en Next, luego capture la siguiente información:
+Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name configserver y pulse en Next, y después capture la siguiente información:
 
-* Name: config-server
-* Type: Maven
-* Java Version: 8
-* Packaging: Jar
-* Language: Java
-* Group: com.microserviciojava.structure
-* Artifact: configserver
+* Group Id:com.microservicio
+* Artifact Id: domain
 * Version: 0.0.1-SNAPSHOT
+* Packaging: Jar
+* Name: configserver
 * Description: Config Server
-* Package: com.microserviciojava.structure.configserver
+* Versión: 0.0.1-SNAPSHOT
 
-Pulse en Next, luego en Spring Cloud Config seleccione Config Server y pulse en Next, y después en Finish.
+Pulse en el botón Finish.
 
-**Configuración de Undertow**
+**Configuración del Pom**
 
-Vaya al pom.xml y dentro de dependencies agregue lo siguiente:
+Vaya al pom.xml y edite de la siguiente manera:
 
-	<dependency>
-	   <groupId>org.springframework.boot</groupId>
-	   <artifactId>spring-boot-starter-undertow</artifactId>
-	</dependency>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.microservicio</groupId>
+		<artifactId>parentmicroservicio</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
 
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
+	<artifactId>configserver</artifactId>
+	<name>configserver</name>
+	<description>Config Server</description>
 
-** Configuración del Spring cloud config Server**
+	<properties>
+		<java.version>1.8</java.version>
+	</properties>
 
-Verifique en el pom.xml que se haya añadido la siguiente dependencia dentro de dependencies, de lo contrario agreguela:
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-config-server</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-undertow</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-bus-amqp</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-config-monitor</artifactId>
+		</dependency>
+	</dependencies>
 
-	<dependency>  
-	   <groupId>org.springframework.cloud</groupId>
-	   <artifactId>spring-cloud-config-server</artifactId>
-	</dependency> 
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
-
-** Configuración del Spring cloud dependencies**
-
-Verifique en el pom.xml que se haya añadido la siguiente dependencia dentro de dependencies del depdendency management, de lo contrario agreguela:
-
-	<dependencyManagement>
-	   <dependencies>
-	      <dependency>
-	         <groupId>org.springframework.cloud</groupId>
-		 <artifactId>spring-cloud-dependencies</artifactId>
-		 <version>Hoxton.SR6</version>
-		 <type>pom</type>
-		 <scope>import</scope>
-	      </dependency>
-	   </dependencies>
-	</dependencyManagement>
-
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
-
-**Configuración de Maven 1.8**
-
-Vamos a agregar en el pom.xml el plugin de maven dentro de la sección plugins del build:
-
-	<plugin>
-	   <groupId>org.apache.maven.plugins</groupId>
-	   <artifactId>maven-compiler-plugin</artifactId>
-	   <version>3.8.1</version>
-	   <configuration>
-	      <source>1.8</source>
-	      <target>1.8</target>
-	   </configuration>
-	</plugin>
-
-Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project, debe actualizar el JRE System Library a JavaSE 1.8.
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project, luego vaya a Maven clean y después a Maven install.
 
 **Configuración de la clase application**
 
@@ -96,7 +110,6 @@ Vaya a la clase ConfigServerApplication y agregue la anotación @EnableConfigSer
 		public static void main(String[] args) {
 		   SpringApplication.run(ConfigServerApplication.class, args);
 		}
-
 	}
 
 **Agregar archivo application.yml**
@@ -149,5 +162,5 @@ Vamos a la ruta src/main/resources y agreguemos el archivo logback.xml con el si
 	<configuration>  
 	    <include resource="org/springframework/boot/logging/logback/base.xml" />
 	    <logger name="org.springframework.web" level="DEBUG" />
-	    <logger name="com.atsistemas" level="DEBUG" />
+	    <logger name="com.microservicio" level="DEBUG" />
 	</configuration>  
