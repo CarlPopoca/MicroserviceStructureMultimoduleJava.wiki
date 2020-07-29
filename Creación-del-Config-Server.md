@@ -6,7 +6,7 @@ Nos permitirá centralizar y delegar en un servicio la provisión de la configur
 El servidor de configuración con Spring Cloud Config proveera de la configuración a los demás componentes de forma remota y centralizada, sera por medio
 de archivos yml.
 
-Vaya a File > New > Other > Spring Boot > Spring Starter Projec y pulse en Next, luego capture la siguiente información:
+Vaya a File > New > Other > Maven Module > Spring Starter Projec y pulse en Next, luego capture la siguiente información:
 
 * Name: config-server
 * Type: Maven
