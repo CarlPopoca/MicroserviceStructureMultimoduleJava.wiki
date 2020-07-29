@@ -13,33 +13,33 @@ Pulse el botón Finish.
 
 Edite el pom de la siguiente manera:
 
-   	  <modelVersion>4.0.0</modelVersion>
-	  <parent>
-		<groupId>com.microservicio</groupId>
-		<artifactId>parentmicroservicio</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
-	  </parent>
-	  <artifactId>repository</artifactId>
-	  <name>repository</name>
-	  <description>Repositorio</description>
-	  <properties>
+		<modelVersion>4.0.0</modelVersion>
+		<parent>
+			<groupId>com.microservicio</groupId>
+			<artifactId>parentmicroservicio</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</parent>
+		<artifactId>repository</artifactId>
+		<name>repository</name>
+		<description>Repositorio</description>
+		<properties>
 			<java.version>1.8</java.version>
-	  </properties>
-	  
-	  <dependencies>
+		</properties>
+
+		<dependencies>
 		<dependency>
 			<groupId>com.microservicio</groupId>
 			<artifactId>domain</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
-		
+
 		<dependency>
 			<groupId>org.springframework.data</groupId>
 			<artifactId>spring-data-jpa</artifactId>
 		</dependency>
 
-	  </dependencies>
-	  <build>
+		</dependencies>
+		<build>
 			<plugins>
 				 <plugin>
 					<groupId>org.apache.maven.plugins</groupId>
