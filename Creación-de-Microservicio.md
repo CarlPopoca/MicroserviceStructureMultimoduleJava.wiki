@@ -217,7 +217,6 @@ spring.cloud.config.uri define el endpoint del servicio de configuración.
 
 Vaya a src/main/resources y agregue un archivo con el nombre application.yml con el siguiente contenido:
 
-	#Configuration for failfast=false
 	# HTTP Server
 	server:  
 	  port: 3333   # HTTP port
@@ -225,21 +224,29 @@ Vaya a src/main/resources y agregue un archivo con el nombre application.yml con
 	# Spring properties
 	spring:  
 	  application:
-		name: microserviciocontacts
-
+		name: microservicio
+	  jpa:
+		hibernate:
+		  ddl-auto: update
+	  datasource:
+		url: jdbc:mysql://localhost:3306/contactsdb?serverTimezone=UTC
+		username: root
+		password: admin
+		driver-class-name: com.mysql.cj.jdbc.Driver
+		
 	logging:  
 	  file: logs/${spring.application.name}.log
 	  level:
 		com.netflix.discovery: 'OFF'
 		org.springframework.cloud: 'INFO'
 		org.springframework.web: 'INFO'
-		com.microserviciojava: 'DEBUG'
+		com.microservicio: 'DEBUG'
 		
-	  # Discovery Server Access
+	# Discovery Server Access
 	eureka:
 	  client:
 		serviceUrl:
-		  defaultZone: http://localhost:1111/eureka/
+		  defaultZone: http://localhost:8761/eureka/
 
 Este fichero se empaqueta con la aplicación para proveer la configuración por defecto en caso de fallo al obtenerla través del configserver (para ello se necesita la property spring.cloud.config.failFast=false)
 
