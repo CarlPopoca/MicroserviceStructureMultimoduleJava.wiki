@@ -1,5 +1,4 @@
 
-
 **Prerequisitos**
 
 Tener instalado el Data Source Explorer porque el Spring Tool Suite no lo trae integrado, para instalarlo vaya a Help> Install New Software y escriba la url Eclipse Repository - http://download.eclipse.org/releases/2020-03/ y seleccione Database Development, pulse en Next y luego en Finish.
@@ -12,7 +11,7 @@ Haber descargado el mysql-connector-java-8.0.20, en caso de que no lo tenga vaya
 
 Se necesita ocupar JPA para realizar las transacciones a la BD de una manera más agil, este se agregara como referencia al proyecto Repository y las entidades se parsearan a los objetos DTO.
 
-Vaya a File > New > Other > Maven Module, luego seleccione Create a simple project (skip archetype selection) y capture la siguiente información:
+Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name domain y pulse en Next, y después capture la siguiente información:
 
 * Group Id:com.microservicio
 * Artifact Id: domain
