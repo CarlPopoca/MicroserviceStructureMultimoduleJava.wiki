@@ -148,49 +148,46 @@ Mueva la clase main al package src/main/java, debe estar más arriba que todos l
 Cree el paguete com.microserviciojava.structure.microserviciocontacts.config, haga un clic derecho sobre él y vaya a New > Spring Bean Configuration File, luego en Name escriba SwaggerConfig y pulse en Finish, después
 edite la clase de la siguiente forma:
 
-	package com.microserviciojava.structure.microserviciocontacts.config;
+	package com.microservicio.config;
 
-	import io.swagger.annotations.Api;
-	
 	import org.springframework.context.annotation.Bean;
 	import org.springframework.context.annotation.Configuration;
 	import org.springframework.http.ResponseEntity;
-
 	import springfox.documentation.builders.ApiInfoBuilder;
 	import springfox.documentation.builders.PathSelectors;
 	import springfox.documentation.builders.RequestHandlerSelectors;
 	import springfox.documentation.service.ApiInfo;
 	import springfox.documentation.spi.DocumentationType;
 	import springfox.documentation.spring.web.plugins.Docket;
-	import springfox.documentation.swagger2.annotations.EnableSwagger2WebMvc;
+	import springfox.documentation.swagger2.annotations.EnableSwagger2;
+	import io.swagger.annotations.Api;
+	import static springfox.documentation.builders.PathSelectors.regex;
 
 	@Configuration
-	@EnableSwagger2WebMvc
+	@EnableSwagger2
 	public class SwaggerConfig {
-	  @Bean
-	      public Docket productApi() {
-		  return new Docket(DocumentationType.SWAGGER_2)
-	                .groupName("structure")
-	                .apiInfo(apiInfo())
-	                .select()
-	                    .apis(RequestHandlerSelectors.withClassAnnotation(Api.class))
-	                    .paths(PathSelectors.any())
-	                    .build()
-	                .pathMapping("/")
-	                .genericModelSubstitutes(ResponseEntity.class)
-	                .useDefaultResponseMessages(false);
-      	}
-      	         
-	  private ApiInfo apiInfo() {
-	        return new ApiInfoBuilder()
-	                .title("microserviciocontacts")
-	                .description("Microservicio java")
-	                .version("0.1-SNAPSHOT")
-	                //.termsOfServiceUrl("Url...")
-	                .license("Open source licensing")
-	                //.licenseUrl("https://help.github.com/articles/open-source-licensing/")
-	                .build();
-	    }
+		   @Bean	
+			public Docket api() { 
+			   return new Docket(DocumentationType.SWAGGER_2)
+						  .groupName("microservicio")
+						  .apiInfo(apiInfo())
+						  .select()
+							  .apis(RequestHandlerSelectors.withClassAnnotation(Api.class))
+							  .paths(PathSelectors.any())
+							  .build()
+						  .pathMapping("/")
+						  .genericModelSubstitutes(ResponseEntity.class)
+						  .useDefaultResponseMessages(false);                               
+			}
+
+			private ApiInfo apiInfo() {
+				return new ApiInfoBuilder()
+						.title("microservicio")
+						.description("Microservicio de Java")
+						.version("0.1-SNAPSHOT")
+						.license("Open source licensing")
+						.build();
+			}
 	}
 
 **Configuración del archivo bootstrap.yml**
