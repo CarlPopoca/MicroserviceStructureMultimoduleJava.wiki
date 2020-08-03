@@ -4,6 +4,14 @@ Esta es una manera gestiónar replicas de microservicios y balancear las solicit
 
 El cliente también conseguira su configuración a través del config server y se registrara en Eureka en tiempo de bootstrap.
 
+**Load balancing**
+
+Se necesitara balancear las peticiones a los microservicios es decir tendremos varias instancias del microservicio y el microservicio cliente eligira la instancia que menor carga de trabajo tenga para proporcionar las peticiones eficientemente.
+
+**Circuit Braker**
+
+Mediante este patrón implementaremos un mecanismo tolerante a fallas.
+
 **Creación del cliente del microservicio**
 
 Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name microservicioclient y pulse en Next, y después capture la siguiente información:
