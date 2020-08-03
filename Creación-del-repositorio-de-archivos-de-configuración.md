@@ -67,14 +67,29 @@ Haga un archivo llamado microservicioclient.yml con el siguiente contenido:
 	  client:
 		serviceUrl:
 		  defaultZone: http://localhost:8761/eureka/
-
-	structure:  
+		  
+	logging:
+	  file: logs/${spring.application.name}.log
+	  level:
+		com.netflix.discovery: 'OFF'
+		org.springframework.cloud: 'INFO'
+		org.springframework.web: 'INFO'
+		com.microservicio: 'DEBUG'
+		
+	microservicio:
 	  contact:
-		name: microserviciocontacts-service
-		findAllUrl: http://${structure.contact.name}/contact/findall/
-		saveUrl: http://${structure.contact.name}/contact/save/
-		deleteUrl: http://${structure.contact.name}/contact/delete/
+		name: microservicio
+		findAllUrl: http://${microservicio.contact.name}/contact/findall/
+		saveUrl: http://${microservicio.contact.name}/contact/save/
+		deleteUrl: http://${microservicio.contact.name}/contact/delete/
 
+	spring:
+	   rabbitmq:
+		 host: localhost
+		 port: 5672
+		 username: guest
+		 password: guest    
+	   
 * server.port: indica el puerto donde queremos que escuche el servicio. Su valor será provisionado por una variable de sistema o por parámetro (en 
      ausencia de valor tomará 2222 por defecto).
 * eureka.client.serviceUrl.defaultZone: define el endpoint de Eureka.
