@@ -121,6 +121,8 @@ Vaya al pom y edite de la siguiente manera:
 		</build>
 	</project>
 
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
+
 **Creación del método main**
 
 Haga una clase nombrada MicroservicioClientApplication en src > main > java y agregue lo siguiente:
