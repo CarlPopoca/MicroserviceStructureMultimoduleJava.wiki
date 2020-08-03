@@ -4,6 +4,17 @@ Esta es una manera gestiónar replicas de microservicios y balancear las solicit
 
 El cliente también conseguira su configuración a través del config server y se registrara en Eureka en tiempo de bootstrap.
 
+**Creación del cliente del microservicio**
+
+Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name microservicioclient y pulse en Next, y después capture la siguiente información:
+
+* Group Id: com.microservicio
+* Version: 0.0.1-SNAPSHOT
+* Packaging: Jar
+* Name: microservicioclient
+* Descriptión: Cliente del microservicio
+
+Pulse el botón Finish.
 
 **Configuración del pom**
 
