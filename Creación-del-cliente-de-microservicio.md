@@ -28,7 +28,7 @@ Pulse el botón Finish.
 
 Vaya al pom y edite de la siguiente manera:
 
-	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+		<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	  <modelVersion>4.0.0</modelVersion>
 	  <parent>
 		<groupId>com.microservicio</groupId>
@@ -40,34 +40,30 @@ Vaya al pom y edite de la siguiente manera:
 	  <description>Cliente de microservicio</description>
 	  
 	   <properties>
-			<java.version>1.8</java.version>
+		 <java.version>1.8</java.version>
+		 <spring-cloud.version>2.2.3.RELEASE</spring-cloud.version>
+		 <spring-cloud-starter.version>2.2.2.RELEASE</spring-cloud-starter.version>
+		 <spring-boot-admin.version>2.2.3</spring-boot-admin.version>
 	   </properties>
-		
-	   <dependencies>
-			<dependency>
-				<groupId>com.microservicio</groupId>
-				<artifactId>service</artifactId>
-				<version>0.0.1-SNAPSHOT</version>
-			</dependency>
-			
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-web</artifactId>
-			</dependency>
-			
-			<dependency>
+	  
+	  <dependencies>
+
+		  
+		  <dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-undertow</artifactId>
-			</dependency>
-			
-			<dependency>
+		  </dependency>
+		  
+		  <dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-config-client</artifactId>
-			</dependency>
+				<version>${spring-cloud.version}</version>
+		  </dependency>
 			
-			<dependency>
+		  <dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+				<version>${spring-cloud.version}</version>
 		   </dependency>
 		   
 			<dependency>
@@ -78,25 +74,22 @@ Vaya al pom y edite de la siguiente manera:
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+				 <version>${spring-cloud.version}</version>
 			</dependency>
 			
-			<dependency>
+			 <dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-starter-bus-amqp</artifactId>
+				<version>${spring-cloud-starter.version}</version>
 			</dependency>
-			
-		   <!-- Librerias de Swagger -->
-		   <dependency>  
-				<groupId>io.springfox</groupId>
-				<artifactId>springfox-swagger-ui</artifactId>
-			</dependency>  
-			
-			<dependency>  
-				<groupId>io.springfox</groupId>
-				<artifactId>springfox-swagger2</artifactId>
-			</dependency> 
-	   </dependencies>
-	  <build>
+			<dependency>
+			   <groupId>de.codecentric</groupId>
+			   <artifactId>spring-boot-admin-starter-client</artifactId>
+			   <version>${spring-boot-admin.version}</version>
+			</dependency>
+
+	  </dependencies>
+		<build>
 			<plugins>
 				<plugin>
 					<groupId>org.springframework.boot</groupId>
@@ -112,6 +105,7 @@ Vaya al pom y edite de la siguiente manera:
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
+				
 					<configuration>
 						<source>${java.version}</source>
 						<target>${java.version}</target>
@@ -245,6 +239,12 @@ Agregue en el package src.main.resources un archivo llamado application.yml y ed
 	spring:  
 	  application:
 		name: microservicioclient
+	  boot:
+		admin:
+		  client:
+			url: http://localhost:9999
+			username: admin
+			password: admin
 		   
 	logging:
 	  file: logs/${spring.application.name}.log
@@ -259,6 +259,7 @@ Agregue en el package src.main.resources un archivo llamado application.yml y ed
 	  client:
 		serviceUrl:
 		  defaultZone: http://localhost:8761/eureka/
+
 
 **Creación del archivo bootstrap.yml**
 
