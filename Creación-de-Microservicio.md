@@ -35,9 +35,12 @@ Repositorio Central de Maven.
 
    https://mvnrepository.com/repos/central
 
+**Configuración del archivo pom.xml**
+
 Editar el archivo pom.xml añadiendo:
 
- <modelVersion>4.0.0</modelVersion>
+	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	  <modelVersion>4.0.0</modelVersion>
 	  <parent>
 		<groupId>com.microservicio</groupId>
 		<artifactId>parentmicroservicio</artifactId>
@@ -125,6 +128,7 @@ Editar el archivo pom.xml añadiendo:
 			</plugins>
 		</build>
 		
+	</project>
 
 En la clase Main de la aplicación spring boot hay que anadirle la anotación @SpringBootApplication, con esta anotación ya no son necesarias las anotaciones @Config y @Autoconfiguration.
 
