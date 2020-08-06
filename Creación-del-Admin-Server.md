@@ -168,17 +168,34 @@ Agregue una clase con el nombre SecurityConfig en el package com.microservicio.c
 
 Agregue en src/main/resources un archivo con el nombre application.yml y editelo de la siguiente manera:
 
- 	  # Discovery Server Access
-	  eureka:
-		client:
-		  serviceUrl:
-			defaultZone: http://localhost:8761/eureka/
-		instance:
-		   preferIpAddress: true
+	# HTTP Server
+	server:
+	  port: ${PORT:9999}   # HTTP port
 	  
-	  # Security          
-	  spring:
-		security:
-		  user:
-			name: admin
-			password: admin
+	# Discovery Server Access
+	eureka:
+	  client:
+		serviceUrl:
+		  defaultZone: http://localhost:8761/eureka/
+	  instance:
+		 preferIpAddress: true
+
+	# Security          
+	spring:
+	  security:
+		user:
+		  name: admin
+		  password: admin
+
+**Creación del archivo bootstrap.yml**
+
+Agregue en src/main/resources un archivo con el nombre bootstrap.yml y editelo de la siguiente manera:
+
+	spring:
+	  application:
+		name: admin-server
+	  cloud:
+		config:
+		  failFast: true
+		  uri: http://localhost:8888
+
