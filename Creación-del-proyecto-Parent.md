@@ -31,6 +31,9 @@ Edite el pom de la siguiente manera:
 		<module>microservicio</module>
 		<module>eureka-server</module>
 		<module>configserver</module>
+		<module>repository</module>
+		<module>domain</module>
+		<module>service</module>
 		<module>microservicioclient</module>
 		<module>admin-server</module>
 	  </modules>
@@ -42,49 +45,59 @@ Edite el pom de la siguiente manera:
 			<javax.version>2.2.1</javax.version>
 			<java.version>1.8</java.version>
 	   </properties>
-	   
-	  <parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.3.1.RELEASE</version>
-	  </parent>
-		<dependencies>
 
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-web</artifactId>
-			</dependency>
+		 <dependencyManagement>
+			<dependencies>
 			
+				<dependency>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-starter-parent</artifactId>
+					<version>${spring-boot.version}</version>
+					<type>pom</type>
+					<scope>import</scope>
+				</dependency>
+				
+				<dependency>
+					<groupId>org.springframework.cloud</groupId>
+					<artifactId>spring-cloud-dependencies</artifactId>
+					<version>${spring-cloud.version}</version>
+					<type>pom</type>
+					<scope>import</scope>
+				</dependency>
+				
+				<dependency>
+					<groupId>io.springfox</groupId>
+					<artifactId>springfox-swagger2</artifactId>
+					<version>${swagger.version}</version>
+				</dependency>
+				
+				<dependency>
+					<groupId>io.springfox</groupId>
+					<artifactId>springfox-swagger-ui</artifactId>
+					<version>${swagger.version}</version>
+				</dependency>
+			
+			</dependencies>
+		</dependencyManagement>
+		
+
+		<dependencies>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-data-jpa</artifactId>
 				 <scope>provided</scope>
 			</dependency>
-			
+
 			<dependency>
 				<groupId>mysql</groupId>
 				<artifactId>mysql-connector-java</artifactId>
 			</dependency>
-			
-			<dependency>
+				<dependency>
 				<groupId>org.eclipse.persistence</groupId>
 				<artifactId>javax.persistence</artifactId>
 				<version>${javax.version}</version>
 			</dependency>
-			
-			<!-- Librerias de la documentaciÃ³n Swagger -->
-			<dependency>
-				<groupId>io.springfox</groupId>
-				<artifactId>springfox-swagger-ui</artifactId>
-				<version>${swagger.version}</version>
-			</dependency>
-			
-			<dependency>
-				<groupId>io.springfox</groupId>
-				<artifactId>springfox-swagger2</artifactId>
-				<version>${swagger.version}</version>
-			</dependency>
-			
+
 			<dependency>
 				<groupId>javax.servlet</groupId>
 				<artifactId>javax.servlet-api</artifactId>
@@ -97,7 +110,6 @@ Edite el pom de la siguiente manera:
 				 <plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-compiler-plugin</artifactId>
-
 					<configuration>
 					  <source>${java.version}</source>
 					  <target>${java.version}</target>
