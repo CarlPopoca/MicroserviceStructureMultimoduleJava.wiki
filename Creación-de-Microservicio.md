@@ -37,89 +37,94 @@ Repositorio Central de Maven.
 
 Editar el archivo pom.xml añadiendo:
 
-	<modelVersion>4.0.0</modelVersion>
-	<parent>
+ <modelVersion>4.0.0</modelVersion>
+	  <parent>
 		<groupId>com.microservicio</groupId>
 		<artifactId>parentmicroservicio</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
-	</parent>
-	<artifactId>microservicio</artifactId>
-	<name>microservicio</name>
-
-	<properties>
-		<java.version>1.8</java.version>
-		<eureka.version>2.2.3.RELEASE</eureka.version>
-		<spring.cloud.config.client.version>2.2.3.RELEASE</spring.cloud.config.client.version>
-	</properties>
-
-	<dependencies>
-	  <dependency>
-			<groupId>com.microservicio</groupId>
-			<artifactId>service</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-	   </dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-undertow</artifactId>
-		</dependency>
+	  </parent>
+	  <artifactId>microservicio</artifactId>
+	  <name>microservicio</name>
+	  
+	  <properties>
+			<java.version>1.8</java.version>
+			<spring-boot-admin.version>2.2.3</spring-boot-admin.version>
+	  </properties>
 		
-		<dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-config-client</artifactId>
-		</dependency>
-		
-		<dependency>
-			<groupId>org.springframework.cloud</groupId>
-			<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
-		</dependency>
-		
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-actuator</artifactId>
-		</dependency>
+	  <dependencies>
+		  <dependency>
+				<groupId>com.microservicio</groupId>
+				<artifactId>service</artifactId>
+				<version>0.0.1-SNAPSHOT</version>
+		   </dependency>
 
-	   <dependency>
-		   <groupId>org.springframework.data</groupId>
-		   <artifactId>spring-data-jpa</artifactId>
-	   </dependency>
-
-	   <!-- Librerias de Swagger -->
-	   <dependency>  
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger-ui</artifactId>
-		</dependency>  
-		
-		<dependency>  
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger2</artifactId>
-		</dependency> 
-
-	</dependencies>
-
-	<build>
-		<plugins>
-			<plugin>
+			<dependency>
 				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<executions>
-					<execution>
-						<goals>
-							<goal>repackage</goal>
-						</goals>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
+				<artifactId>spring-boot-starter-undertow</artifactId>
+			</dependency>
+			
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-config-client</artifactId>
+			</dependency>
+			
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+			</dependency>
+			
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-actuator</artifactId>
+			</dependency>
+
+		   <dependency>
+			   <groupId>org.springframework.data</groupId>
+			   <artifactId>spring-data-jpa</artifactId>
+		   </dependency>
+		
+		   <!-- Librerias de Swagger -->
+		   <dependency>  
+				<groupId>io.springfox</groupId>
+				<artifactId>springfox-swagger-ui</artifactId>
+			</dependency>  
+			
+			<dependency>  
+				<groupId>io.springfox</groupId>
+				<artifactId>springfox-swagger2</artifactId>
+			</dependency>
+			<dependency>
+			   <groupId>de.codecentric</groupId>
+			   <artifactId>spring-boot-admin-starter-client</artifactId>
+			   <version>${spring-boot-admin.version}</version>
+		   </dependency>
+
+	  </dependencies>
+	  
+		<build>
+			<plugins>
+				<plugin>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-maven-plugin</artifactId>
+					<executions>
+						<execution>
+							<goals>
+								<goal>repackage</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<configuration>
+						<source>${java.version}</source>
+						<target>${java.version}</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</build>
+		
 
 En la clase Main de la aplicación spring boot hay que anadirle la anotación @SpringBootApplication, con esta anotación ya no son necesarias las anotaciones @Config y @Autoconfiguration.
 
@@ -230,6 +235,12 @@ Vaya a src/main/resources y agregue un archivo con el nombre application.yml con
 		username: root
 		password: admin
 		driver-class-name: com.mysql.cj.jdbc.Driver
+	  boot:
+		admin:
+		  client:
+			url: http://localhost:9999
+			username: admin
+			password: admin
 		
 	logging:  
 	  file: logs/${spring.application.name}.log
@@ -244,6 +255,7 @@ Vaya a src/main/resources y agregue un archivo con el nombre application.yml con
 	  client:
 		serviceUrl:
 		  defaultZone: http://localhost:8761/eureka/
+		
 
 Este fichero se empaqueta con la aplicación para proveer la configuración por defecto en caso de fallo al obtenerla través del configserver (para ello se necesita la property spring.cloud.config.failFast=false)
 
