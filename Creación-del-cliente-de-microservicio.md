@@ -260,7 +260,6 @@ Agregue en el package src.main.resources un archivo llamado application.yml y ed
 		serviceUrl:
 		  defaultZone: http://localhost:8761/eureka/
 
-
 **Creación del archivo bootstrap.yml**
 
 Agregue en el package src.main.resources un archivo llamado bootstrap.yml y editelo de la siguiente manera:
