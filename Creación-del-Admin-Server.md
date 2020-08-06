@@ -102,3 +102,91 @@ Edite el pom de la siguiente manera:
 
 Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
 
+**Creación de la clase main**
+
+Agregue una clase con el nombre AdminServerApplication en el package com.microservicio y editela de la siguiente manera:
+
+	package com.microservicio;
+	
+	import org.springframework.boot.SpringApplication;
+	import org.springframework.boot.autoconfigure.SpringBootApplication;
+	import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+	import org.springframework.context.annotation.Configuration;
+	import de.codecentric.boot.admin.server.config.EnableAdminServer;
+	
+	@SpringBootApplication(exclude={DataSourceAutoConfiguration.class})
+	@EnableDiscoveryClient
+	@EnableAdminServer
+	@Configuration
+	public class AdminServerApplication {
+	
+		public static void main(String[] args) {
+			SpringApplication.run(AdminServerApplication.class, args);
+		}
+	}
+
+**Creación del archivo de configuración de seguridad**
+
+Agregue una clase con el nombre SecurityConfig en el package com.microservicio.config y editela de la siguiente manera:
+
+	package com.microservicio.config;
+	import org.springframework.context.annotation.Configuration;
+	import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+	import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
+	import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+	import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+	
+	@Configuration
+	public class SecurityConfig extends WebSecurityConfigurerAdapter {
+		@Override 
+		  protected void configure(HttpSecurity http) throws Exception{
+				SavedRequestAwareAuthenticationSuccessHandler successHandler = new SavedRequestAwareAuthenticationSuccessHandler();
+				successHandler.setTargetUrlParameter("redirectTo");
+				successHandler.setDefaultTargetUrl("/");
+				
+				http.authorizeRequests()
+					.antMatchers("/actuator/health**").permitAll()
+					.antMatchers("/assests/**").permitAll()
+					.antMatchers("/login").permitAll()
+		                        .anyRequest().authenticated().and()
+					.formLogin().loginPage("/login")
+					.successHandler(successHandler).and()
+					.logout().logoutUrl("/logout").and()
+					.httpBasic().and()
+					.csrf()
+					.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+					.ignoringAntMatchers(
+						"/instances",
+						"/actuator/**"
+					);
+	
+			}
+	}
+
+**Creación del archivo application.yml**
+
+Agregue en src/main/resources un archivo con el nombre application.yml y editelo de la siguiente manera:
+
+  # HTTP Server
+  server:
+    port: ${PORT:9999}   # HTTP port
+    
+  # Discovery Server Access
+  eureka:
+    client:
+      serviceUrl:
+        defaultZone: http://localhost:8761/eureka/
+    instance:
+       preferIpAddress: true
+  
+  # Security          
+  spring:
+    security:
+      user:
+        name: admin
+        password: admin
+
+
+
+
