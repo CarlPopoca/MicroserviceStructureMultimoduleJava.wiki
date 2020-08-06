@@ -99,3 +99,6 @@ Edite el pom de la siguiente manera:
 			</plugins>
 		</build>
 	</project>
+
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
+
