@@ -205,7 +205,7 @@ Vaya a src/main/resources y agregue un archivo con el nombre bootstrap.yml con e
 
 	spring:  
 	  application:
-		name: microserviciocontacts
+		name: microservicio
 	  cloud:
 		config:
 		  failFast: false
