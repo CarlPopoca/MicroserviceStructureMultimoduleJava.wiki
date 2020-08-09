@@ -180,3 +180,15 @@ Agregue en src/main/resources un archivo con el nombre application.yml y editelo
 			url: http://localhost:9999
 			username: admin
 			password: admin
+
+**Creación del archivo bootstrap.yml**
+
+Agregue en src/main/resources un archivo con el nombre bootstrap.yml y editelo de la siguiente manera:
+
+	spring:  
+	  application:
+		name: edge-server
+	  cloud:
+		config:
+		  failFast: false
+		  uri: http://localhost:8888
