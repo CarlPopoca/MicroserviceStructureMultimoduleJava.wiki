@@ -7,7 +7,7 @@ Tener instalado el JPA integrado porque el Spring Tool Suite no lo trae integrad
 
 Haber descargado el mysql-connector-java-8.0.20, en caso de que no lo tenga vaya a la url https://dev.mysql.com/downloads/connector/j/, luego seleccione del combo Select Operating System la opción Platform independent y haga un clic en la opción mysql-connector-java-8.0.20.zip.
 
-**Creación del proyecto Domain**
+**Creación del módulo Domain**
 
 Se necesita ocupar JPA para realizar las transacciones a la BD de una manera más agil, este se agregara como referencia al proyecto Repository y las entidades se parsearan a los objetos DTO.
 
