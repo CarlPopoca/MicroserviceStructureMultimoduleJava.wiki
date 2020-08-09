@@ -39,7 +39,7 @@ Repositorio Central de Maven.
 
 Editar el archivo pom.xml añadiendo:
 
-	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+		<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	  <modelVersion>4.0.0</modelVersion>
 	  <parent>
 		<groupId>com.microservicio</groupId>
@@ -60,48 +60,40 @@ Editar el archivo pom.xml añadiendo:
 				<artifactId>service</artifactId>
 				<version>0.0.1-SNAPSHOT</version>
 		   </dependency>
-
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-undertow</artifactId>
 			</dependency>
-			
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-config-client</artifactId>
 			</dependency>
-			
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
 				<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
 			</dependency>
-			
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-actuator</artifactId>
 			</dependency>
-
 		   <dependency>
 			   <groupId>org.springframework.data</groupId>
 			   <artifactId>spring-data-jpa</artifactId>
 		   </dependency>
-		
+		   <dependency>
+			   <groupId>de.codecentric</groupId>
+			   <artifactId>spring-boot-admin-starter-client</artifactId>
+			   <version>${spring-boot-admin.version}</version>
+		   </dependency>
 		   <!-- Librerias de Swagger -->
 		   <dependency>  
 				<groupId>io.springfox</groupId>
 				<artifactId>springfox-swagger-ui</artifactId>
 			</dependency>  
-			
 			<dependency>  
 				<groupId>io.springfox</groupId>
 				<artifactId>springfox-swagger2</artifactId>
 			</dependency>
-			<dependency>
-			   <groupId>de.codecentric</groupId>
-			   <artifactId>spring-boot-admin-starter-client</artifactId>
-			   <version>${spring-boot-admin.version}</version>
-		   </dependency>
-
 	  </dependencies>
 	  
 		<build>
