@@ -1,4 +1,3 @@
-**Creación del Edge Server**
 
 Vaya a File > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name edge-server y pulse en Next, y después capture la siguiente información:
 
