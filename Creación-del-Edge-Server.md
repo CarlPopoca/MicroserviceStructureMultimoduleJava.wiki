@@ -108,3 +108,35 @@ Agregue una clase con el nombre EdgeServerApplication en el package com.microser
 		}
 
 	}
+
+**Creación del archivo application.yml**
+
+Agregue en src/main/resources un archivo con el nombre application.yml y editelo de la siguiente manera:
+
+	# HTTP Server
+	server:
+	  port: ${PORT:9292}   # HTTP port
+	  
+	# Discovery Server Access
+	eureka:
+	  client:
+		registerWithEureka: true 
+		serviceUrl:
+		  defaultZone: http://localhost:8761/eureka/
+		 
+	# Zuul Routes     
+	zuul:
+	  routes:
+		greetings:
+		  path: /contact/**
+		  serviceId: MICROSERVICIO
+		  stripPrefix: false
+		 
+	# Security          
+	spring:  
+	  boot:
+		admin:
+		  client:
+			url: http://localhost:9999
+			username: admin
+			password: admin
