@@ -1,5 +1,5 @@
 
-**Creación del business del microservicio.**
+**Creación del módulo repository**
 
 Vaya a File  > New > Other> Maven Module, luego seleccione Create a simple project, escriba en Module Name repository y pulse en Next, y después capture la siguiente información:
 
