@@ -3,7 +3,7 @@ Vaya a File > New > Other> Maven Module, luego seleccione Create a simple projec
 * Group Id: com.microservicio
 * Version: 0.0.1-SNAPSHOT
 * Packaging: Jar
-* Name: dtp
+* Name: dto
 * Descriptión: dto
 
 Pulse el botón Finish.
