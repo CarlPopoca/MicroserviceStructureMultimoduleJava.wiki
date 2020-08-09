@@ -109,6 +109,46 @@ Agregue una clase con el nombre EdgeServerApplication en el package com.microser
 
 	}
 
+**Creación del archivo Prefilter**
+
+Agregue una clase con el nombre Prefilter en el package com.microservicio y editela de la siguiente manera:
+
+	package com.microservicio;
+
+	import com.netflix.zuul.ZuulFilter;
+	import org.slf4j.Logger;
+	import org.slf4j.LoggerFactory;
+	import com.netflix.zuul.context.RequestContext;
+	import javax.servlet.http.HttpServletRequest;
+
+	public class PreFilter extends ZuulFilter {
+		private static Logger log = LoggerFactory.getLogger(PreFilter.class);
+
+		@Override
+		public String filterType() {
+			return "pre";
+		}
+
+		@Override
+		public int filterOrder() {
+			return 1;
+		}
+
+		@Override
+		public boolean shouldFilter() {
+			return true;
+		}
+
+		@Override
+		public Object run() {
+			RequestContext ctx = RequestContext.getCurrentContext();
+			HttpServletRequest request = ctx.getRequest();
+
+			log.info(String.format("%s request to %s", request.getMethod(), request.getRequestURL().toString()));
+			return null;
+		}
+	}
+
 **Creación del archivo application.yml**
 
 Agregue en src/main/resources un archivo con el nombre application.yml y editelo de la siguiente manera:
