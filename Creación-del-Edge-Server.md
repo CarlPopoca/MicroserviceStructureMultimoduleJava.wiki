@@ -20,65 +20,40 @@ Edite el pom de la siguiente manera:
 		<artifactId>parentmicroservicio</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 	  </parent>
-	  <artifactId>admin-server</artifactId>
-	  <name>admin-server</name>
+	  <artifactId>edge-server</artifactId>
+	  <name>edge-server</name>
 		<properties>
 			<java.version>1.8</java.version>
-			<spring-cloud.version>2.2.3.RELEASE</spring-cloud.version>
 			<spring-boot-admin.version>2.2.3</spring-boot-admin.version>
 		</properties>
+		
 		<dependencies>
-			<dependency>
-				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-config-client</artifactId>
-				<version>${spring-cloud.version}</version>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-web</artifactId>
-			</dependency>
-			
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-test</artifactId>
-			</dependency>
-			
-			<dependency>
-				<groupId>de.codecentric</groupId>
-				<artifactId>spring-boot-admin-starter-server</artifactId>
-			</dependency>
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-mail</artifactId>
-			</dependency>		
-			<dependency>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-starter-security</artifactId>
-			</dependency>
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-undertow</artifactId>
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.cloud</groupId>
-				<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-				 <version>${spring-cloud.version}</version>
+				<artifactId>spring-cloud-config-client</artifactId>
 			</dependency>
-			
-		</dependencies>	
-		
-		<dependencyManagement>
-			<dependencies>
-				<dependency>
-					<groupId>de.codecentric</groupId>
-					<artifactId>spring-boot-admin-dependencies</artifactId>
-					<version>${spring-boot-admin.version}</version>
-					<type>pom</type>
-					<scope>import</scope>
-				</dependency>
-			</dependencies>
-		</dependencyManagement>
-		
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-starter-netflix-zuul</artifactId>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-starter-actuator</artifactId>
+			</dependency>
+			<dependency>
+			   <groupId>de.codecentric</groupId>
+			   <artifactId>spring-boot-admin-starter-client</artifactId>
+			   <version>${spring-boot-admin.version}</version>
+			</dependency>	
+		</dependencies>
 		<build>
 			<plugins>
 				<plugin>
@@ -102,5 +77,34 @@ Edite el pom de la siguiente manera:
 				</plugin>
 			</plugins>
 		</build>
-	  
 	</project>
+
+Haga un clic derecho sobre el nombre del proyecto y vaya a Maven> Update Project.
+
+**Creación de la clase main**
+
+Agregue una clase con el nombre EdgeServerApplication en el package com.microservicio y editela de la siguiente manera:
+
+	package com.microservicio;
+
+	import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+	import org.springframework.boot.autoconfigure.SpringBootApplication;
+	import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+	import org.springframework.cloud.netflix.zuul.EnableZuulProxy;
+	import org.springframework.context.annotation.Bean;
+	import org.springframework.boot.SpringApplication;
+
+	@SpringBootApplication(exclude={DataSourceAutoConfiguration.class})
+	@EnableDiscoveryClient
+	@EnableZuulProxy
+	public class EdgeServerApplication {
+		public static void main(String[] args) {
+
+			SpringApplication.run(EdgeServerApplication.class, args); 
+		}
+		@Bean
+		public PreFilter preFilter() {
+			return new PreFilter();
+		}
+
+	}
