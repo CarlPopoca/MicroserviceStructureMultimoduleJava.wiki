@@ -11,7 +11,7 @@ Pulse el botón Finish.
 
 **Configuración del pom.xml**
 
-Edite el pom de la siguiente manera:
+Edite el pom.xml de la siguiente manera:
 
 	<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	  <modelVersion>4.0.0</modelVersion>
@@ -24,9 +24,15 @@ Edite el pom de la siguiente manera:
 	  <name>service</name>
 	  <properties>
 			<java.version>1.8</java.version>
+			<modelmapper.version>2.3.8</modelmapper.version>
 	  </properties>
 	  
 	  <dependencies>
+		<dependency>
+			<groupId>com.microservicio</groupId>
+			<artifactId>dto</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
 		<dependency>
 			<groupId>com.microservicio</groupId>
 			<artifactId>domain</artifactId>
@@ -37,23 +43,25 @@ Edite el pom de la siguiente manera:
 			<artifactId>repository</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
-
 		<dependency>
 				<groupId>org.springframework.data</groupId>
 				<artifactId>spring-data-jpa</artifactId>
 		</dependency>
-		
 	   <!-- Librerias de Swagger -->
 	   <dependency>  
 			<groupId>io.springfox</groupId>
 			<artifactId>springfox-swagger-ui</artifactId>
 		</dependency>  
-		
 		<dependency>  
 			<groupId>io.springfox</groupId>
 			<artifactId>springfox-swagger2</artifactId>
-		</dependency> 
-		
+		</dependency>
+
+		<dependency>
+			 <groupId>org.modelmapper</groupId>
+			 <artifactId>modelmapper</artifactId>
+			 <version>${modelmapper.version}</version>
+		</dependency>
 	  </dependencies>
 	  <build>
 			<plugins>
