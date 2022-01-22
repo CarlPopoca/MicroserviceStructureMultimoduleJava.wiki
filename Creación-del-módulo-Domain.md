@@ -3,7 +3,11 @@
 
 Tener instalado el Data Source Explorer porque el Spring Tool Suite no lo trae integrado, para instalarlo vaya a Help> Install New Software y escriba la url Eclipse Repository - http://download.eclipse.org/releases/2020-03/ y seleccione Database Development, pulse en Next y luego en Finish.
 
-Tener instalado el JPA integrado porque el Spring Tool Suite no lo trae integrado, para instalarlo vaya a Help> Install New Software y escriba la url http://download.eclipse.org/webtools/repository/2020-03 y seleccione Web Tools Platform (WTP) Bundle Source, pulse en Next y luego en Finish.
+Tener instalado el JPA integrado porque el Spring Tool Suite no lo trae integrado, para instalarlo vaya a:
+
+   1.- Menú Help> Install New Software y escriba la url http://download.eclipse.org/webtools/repository/2020-03 y seleccione Web Tools Platform (WTP) Bundle Source, seleccione todas las opciones, pulse en Next y luego en Finish.
+
+   2.- Menú Help> Install New Software y escriba la url http://download.eclipse.org/webtools/repository/2020-03, en el cuadro de texto de abajo capture JPA y seleccione todas las opciones que hagan referencia a JPA.
 
 Haber descargado el mysql-connector-java-8.0.20, en caso de que no lo tenga vaya a la url https://dev.mysql.com/downloads/connector/j/, luego seleccione del combo Select Operating System la opción Platform independent y haga un clic en la opción mysql-connector-java-8.0.20.zip.
 
